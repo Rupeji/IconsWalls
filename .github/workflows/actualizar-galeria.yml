@@ -49,12 +49,8 @@ jobs:
           # Escribir el README.md
           with open("README.md", "w", encoding="utf-8") as readme:
               readme.write("# Mis Wallpapers\n\n")
-              
-              if disponibles:
-                  readme.write(f"**Números disponibles ({len(disponibles)}):** {', '.join(disponibles)}\n\n")
-              else:
-                  readme.write("**Números disponibles:** Ninguno (numeración completa).\n\n")
 
+              # 1. Primero la tabla con todas las imágenes
               readme.write("<table>\n")
               for i, (_, img) in enumerate(imagenes):
                   if i % 3 == 0:
@@ -65,7 +61,15 @@ jobs:
               
               if len(imagenes) % 3 != 0:
                   readme.write("  </tr>\n")
-              readme.write("</table>\n")
+              readme.write("</table>\n\n")
+
+              # 2. Separador y lista de huecos al final
+              readme.write("---\n\n")
+              if disponibles:
+                  readme.write(f"### Números disponibles ({len(disponibles)})\n\n")
+                  readme.write(f"{', '.join(disponibles)}\n")
+              else:
+                  readme.write("### Números disponibles\n\nNinguno (numeración completa).\n")
           EOF
 
       - name: Guardar cambios
@@ -74,4 +78,3 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add README.md
           git diff --quiet && git diff --staged --quiet || (git commit -m "Actualiza galería y lista de números disponibles" && git push)
-
